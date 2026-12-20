@@ -1,0 +1,52 @@
+### Ukázková volání backendu (VS Code – rozšíření REST Client). Server: npm start
+@host = http://localhost:8000
+# id 20. týdne z ukázkových dat (npm run seed)
+@weekId = 32a8f934f0ca51f90421b81e4df9ed04
+
+### week/list
+GET {{host}}/week/list
+
+### week/get
+GET {{host}}/week/get?id={{weekId}}
+
+### week/create – týden 41 neexistuje v rozsahu 1–40 → dtoInIsNotValid; pro úspěch nejdřív smažte týden bez záznamů
+POST {{host}}/week/create
+Content-Type: application/json
+
+{ "number": 41, "fetalDevelopment": "Text o vývoji plodu.", "recommendation": "Doporučení pro maminku." }
+
+### week/update
+POST {{host}}/week/update
+Content-Type: application/json
+
+{ "id": "{{weekId}}", "recommendation": "Doplňujte železo a hodně pijte." }
+
+### week/delete – týden 20 má záznamy → weekHasEntries
+POST {{host}}/week/delete
+Content-Type: application/json
+
+{ "id": "{{weekId}}" }
+
+### entry/create
+POST {{host}}/entry/create
+Content-Type: application/json
+
+{ "weekId": "{{weekId}}", "text": "Dnes jsem cítila první kopnutí.", "date": "2026-11-10" }
+
+### entry/list
+GET {{host}}/entry/list?weekId={{weekId}}
+
+### entry/get
+GET {{host}}/entry/get?id=07d7da83c3b186839f2a81fd5b9eab45
+
+### entry/update
+POST {{host}}/entry/update
+Content-Type: application/json
+
+{ "id": "07d7da83c3b186839f2a81fd5b9eab45", "text": "Manžel poprvé ucítil kopnutí. Brečeli jsme oba." }
+
+### entry/delete
+POST {{host}}/entry/delete
+Content-Type: application/json
+
+{ "id": "07d7da83c3b186839f2a81fd5b9eab45" }
