@@ -4,7 +4,6 @@ Backend aplikace Zápisník a průvodce těhotenstvím (BCAA úkol #3 Backend).
 Node.js + Express.js, vrstvy controller → ABL → DAO, data jako JSON soubory v `dao/storage`.
 Aplikace je přístupná bez přihlášení.
 
-Frontend (React) je v samostatném repozitáři: https://github.com/michaeladolezelova/Tehotensky-denik-frontend
 
 ## Spuštění (Node.js 18 nebo novější)
 
